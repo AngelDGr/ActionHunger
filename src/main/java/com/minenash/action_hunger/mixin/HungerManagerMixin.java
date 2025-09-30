@@ -7,6 +7,7 @@ import net.minecraft.entity.damage.DamageSources;
 import net.minecraft.entity.player.HungerManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Items;
+import net.minecraft.item.ShieldItem;
 import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.registry.Registries;
 import net.minecraft.world.Difficulty;
@@ -60,7 +61,9 @@ public abstract class HungerManagerMixin {
 
         boolean regened = false;
 
-        boolean isPlayerUsingShield = player.getActiveItem().getItem() == Items.SHIELD;
+        boolean isPlayerUsingShield = (
+                player.getActiveItem().getItem() instanceof ShieldItem
+                || (Registries.ITEM.getId(player.getActiveItem().getItem()).getPath().contains("shield") || Registries.ITEM.getId(player.getActiveItem().getItem()).getPath().contains("buckler")));
 
         if (isPlayerUsingShield) {
             ++shieldExhaustionTimer;
